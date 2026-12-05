@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第一課：聖經正典的形成 | 高中1-2教義比較</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Serif TC (莊重典雅標題) 與 Noto Sans TC (清晰內文) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+    <!-- 引入 FontAwesome 圖示庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        parchment: {
+                            50: '#FDFBF7',
+                            100: '#F7F3E8',
+                            200: '#EFE6D5',
+                            300: '#E2D3B8',
+                        },
+                        academy: {
+                            navy: '#1E3A5F',
+                            dark: '#132640',
+                            light: '#2D5282',
+                            gold: '#C59B27',
+                            goldlight: '#E5C365',
+                            goldbg: '#FAF3DF'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自訂平滑滾動與細節樣式 */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #FDFBF7;
+            color: #2D3748;
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+        .font-serif-title {
+            font-family: 'Noto Serif TC', serif;
+        }
+        /* 卡片懸浮與點擊過渡效果 */
+        .academic-card {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .academic-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px -5px rgba(30, 58, 95, 0.1), 0 8px 10px -6px rgba(30, 58, 95, 0.05);
+        }
+        /* 頁籤激活狀態 */
+        .tab-active {
+            background-color: #1E3A5F;
+            color: #FFFFFF;
+            border-color: #1E3A5F;
+        }
+        /* 填空題輸入框樣式 */
+        .blank-input {
+            border-bottom: 2px solid #C59B27;
+            background-color: #FAF3DF;
+            color: #1E3A5F;
+            font-weight: 700;
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .blank-input:focus {
+            outline: none;
+            background-color: #FFFFFF;
+            border-bottom-color: #1E3A5F;
+            box-shadow: 0 2px 6px rgba(30, 58, 95, 0.15);
+        }
+        .blank-correct {
+            border-bottom-color: #16A34A !important;
+            background-color: #DCFCE7 !important;
+            color: #15803D !important;
+        }
+        .blank-wrong {
+            border-bottom-color: #DC2626 !important;
+            background-color: #FEE2E2 !important;
+            color: #B91C1C !important;
+        }
+        /* 重點螢光筆標記切換 */
+        .highlight-mode .key-point {
+            background: linear-gradient(120deg, #FDE047 0%, #FEF08A 100%);
+            padding: 0 4px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #132640;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- 頂部導覽列 -->
+    <header class="bg-academy-navy text-white shadow-lg sticky top-0 z-50 border-b-4 border-academy-gold">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- 課程標題 -->
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-academy-gold flex items-center justify-center text-academy-dark shadow-inner">
+                    <i class="fa-solid fa-book-bible text-xl"></i>
+                </div>
+                <div>
+                    <span class="text-xs uppercase tracking-widest text-academy-goldlight font-semibold block">高中 1-2 教義比較</span>
+                    <h1 class="text-lg sm:text-xl font-serif-title font-bold tracking-wide">第一課：聖經正典的形成</h1>
+                </div>
+            </div>
+
+            <!-- 輔助工具列：重點標記開關與進度顯示 -->
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                <button id="toggleHighlightBtn" onclick="toggleHighlightMode()" class="px-3 py-1.5 rounded-lg bg-academy-light hover:bg-academy-gold hover:text-academy-dark text-xs sm:text-sm font-medium transition flex items-center gap-1.5 border border-white/20" title="開啟或關閉課文重點螢光標記">
+                    <i class="fa-solid fa-highlighter text-academy-goldlight"></i>
+                    <span id="highlightBtnText">顯示重點標記</span>
+                </button>
+                <div class="hidden md:flex items-center bg-academy-dark px-3 py-1.5 rounded-lg text-xs text-parchment-200 border border-white/10">
+                    <i class="fa-solid fa-graduation-cap text-academy-gold mr-1.5"></i>
+                    <span>學習進度：<strong id="progressText" class="text-white">1 / 4</strong></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 四大模組導覽分頁 (支援手機橫向滑動與桌機完整顯示) -->
+        <nav class="bg-parchment-100 text-academy-navy border-b border-parchment-300 overflow-x-auto">
+            <div class="max-w-6xl mx-auto px-2 sm:px-6 flex space-x-1 sm:space-x-2 py-2 min-w-max">
+                <button onclick="switchModule(1)" id="nav-btn-1" class="nav-tab tab-active px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition shadow-sm">
+                    <span class="w-5 h-5 rounded-full bg-academy-gold text-academy-dark text-xs flex items-center justify-center font-black">1</span>
+                    <span>主題經文與默示</span>
+                </button>
+                <button onclick="switchModule(2)" id="nav-btn-2" class="nav-tab bg-white hover:bg-parchment-200 text-academy-navy px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition border border-parchment-300">
+                    <span class="w-5 h-5 rounded-full bg-academy-navy text-white text-xs flex items-center justify-center font-black">2</span>
+                    <span>正典與歷史時間軸</span>
+                </button>
+                <button onclick="switchModule(3)" id="nav-btn-3" class="nav-tab bg-white hover:bg-parchment-200 text-academy-navy px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition border border-parchment-300">
+                    <span class="w-5 h-5 rounded-full bg-academy-navy text-white text-xs flex items-center justify-center font-black">3</span>
+                    <span>結構數據與冷知識</span>
+                </button>
+                <button onclick="switchModule(4)" id="nav-btn-4" class="nav-tab bg-white hover:bg-parchment-200 text-academy-navy px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition border border-parchment-300">
+                    <span class="w-5 h-5 rounded-full bg-academy-navy text-white text-xs flex items-center justify-center font-black">4</span>
+                    <span>課程迴響互動測驗</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 主要內容區域 -->
+    <main id="mainContent" class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- =====================================================================
+             模組一：主題經文與核心概念（引言與默示）
+             ===================================================================== -->
+        <section id="module-1" class="module-section space-y-8">
+            
+            <!-- 主題經文橫幅卡片 -->
+            <div class="bg-gradient-to-br from-academy-navy to-academy-dark text-white rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden border-2 border-academy-gold/40">
+                <div class="absolute -right-8 -bottom-8 opacity-10 text-9xl pointer-events-none">
+                    <i class="fa-solid fa-scroll"></i>
+                </div>
+                <div class="relative z-10">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-academy-gold/20 border border-academy-gold text-academy-goldlight text-xs font-bold mb-4">
+                        <i class="fa-solid fa-star"></i> 本課主題經文（提摩太後書 3:16）
+                    </div>
+                    <blockquote class="text-xl sm:text-2xl md:text-3xl font-serif-title font-bold leading-relaxed mb-4 text-parchment-50">
+                        「聖經都是神所默示的，於教訓、督責、使人歸正、教導人學義都是有益的。」
+                    </blockquote>
+                    <p class="text-sm sm:text-base text-parchment-200 italic font-serif border-l-2 border-academy-gold pl-4">
+                        "All Scripture is given by inspiration of God, and is profitable for doctrine, for reproof, for correction, for instruction in righteousness." (2 Ti. 3:16)
+                    </p>
+                </div>
+            </div>
+
+            <!-- 教學目標與前言 -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-1 bg-academy-goldbg border border-academy-gold/40 rounded-2xl p-6 shadow-sm">
+                    <h2 class="text-lg font-serif-title font-bold text-academy-navy flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-bullseye text-academy-gold"></i> 教學目標
+                    </h2>
+                    <p class="text-sm sm:text-base leading-relaxed text-gray-700">
+                        讓學員明確地知道，<span class="key-point">聖經是來自真神的默示，內中有永生</span>。勤讀聖經能讓我們有得救的智慧，得以完全，預備行各樣的善事。
+                    </p>
+                    <div class="mt-4 pt-4 border-t border-academy-gold/30 text-xs text-academy-navy flex items-center gap-2">
+                        <i class="fa-solid fa-compass"></i>
+                        <span>核心信仰依據：敬神愛人，追求永生</span>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 bg-white border border-parchment-300 rounded-2xl p-6 shadow-sm">
+                    <h2 class="text-lg font-serif-title font-bold text-academy-navy flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-book-open text-academy-gold"></i> （一）前言與（二）聖經的來源
+                    </h2>
+                    <p class="text-sm sm:text-base leading-relaxed text-gray-700 mb-3">
+                        聖經是基督徒一生持守信仰不變的依據。神在歷代中藉著眾先知、更藉著救主耶穌來曉諭我們（來一1、2），讓神的意旨一脈傳承下來（弗二19-22）。
+                    </p>
+                    <p class="text-sm sm:text-base leading-relaxed text-gray-700">
+                        這一切都是藉著<span class="key-point">聖靈運行、指教</span>而成就，所以我們研讀聖經時，也一定要祈求聖靈的幫助，並存有<span class="key-point">謙卑受教的心</span>（約八42-43；路八15），才能真正參透神深奧的屬靈奧秘（林前二9-14）。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 互動原文字義解析卡片 (點擊翻轉/展開細節) -->
+            <div>
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-serif-title font-bold text-academy-navy flex items-center gap-2">
+                        <i class="fa-solid fa-magnifying-glass text-academy-gold"></i> 原文字義互動解析（點擊卡片查看深層含義）
+                    </h3>
+                    <span class="text-xs text-gray-500 hidden sm:inline">點擊任一卡片切換解析</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- 卡片 1：聖經 Biblia -->
+                    <div onclick="toggleWordCard('word-1')" class="academic-card cursor-pointer bg-white border-2 border-parchment-300 hover:border-academy-gold rounded-2xl p-6 shadow-sm relative">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="px-2.5 py-1 bg-parchment-200 text-academy-navy text-xs font-bold rounded-lg">希臘文詞源</span>
+                            <i class="fa-solid fa-hand-pointer text-academy-gold animate-pulse"></i>
+                        </div>
+                        <h4 class="text-2xl font-serif-title font-bold text-academy-navy mb-1">聖經 (Bible)</h4>
+                        <p class="text-sm text-academy-gold font-bold mb-3">原文：Biblia（書）</p>
+                        <div id="word-1" class="text-sm text-gray-700 leading-relaxed space-y-2 border-t border-parchment-200 pt-3">
+                            <p>源自希臘文 <strong>「書」(biblia)</strong> 這個字。後人加上「聖」字於前（<strong>The Holy Bible</strong>）成為特定專有名詞。</p>
+                            <p class="text-xs bg-parchment-100 p-2.5 rounded-lg text-academy-navy">
+                                <i class="fa-solid fa-lightbulb text-academy-gold mr-1"></i> 意涵：專指這本舉世推崇的書，是<strong>「所有書中之書」</strong>。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 卡片 2：默示 Inspiration -->
+                    <div onclick="toggleWordCard('word-2')" class="academic-card cursor-pointer bg-white border-2 border-parchment-300 hover:border-academy-gold rounded-2xl p-6 shadow-sm relative">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="px-2.5 py-1 bg-parchment-200 text-academy-navy text-xs font-bold rounded-lg">提後三16</span>
+                            <i class="fa-solid fa-wind text-academy-gold"></i>
+                        </div>
+                        <h4 class="text-2xl font-serif-title font-bold text-academy-navy mb-1">默示 (Inspiration)</h4>
+                        <p class="text-sm text-academy-gold font-bold mb-3">原文：吹氣（神的靈）</p>
+                        <div id="word-2" class="text-sm text-gray-700 leading-relaxed space-y-2 border-t border-parchment-200 pt-3">
+                            <p>原文意思是<strong>「吹氣」</strong>。神的氣即神的靈，吹氣在哪裡，那裡就受造、受感而得生命（創二7；約廿22）。</p>
+                            <p class="text-xs bg-parchment-100 p-2.5 rounded-lg text-academy-navy">
+                                <i class="fa-solid fa-lightbulb text-academy-gold mr-1"></i> 意涵：藉著神的氣而出的話語，表明祂的意思，讓人明白而得永生（約六63）。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 卡片 3：感動 Moved -->
+                    <div onclick="toggleWordCard('word-3')" class="academic-card cursor-pointer bg-white border-2 border-parchment-300 hover:border-academy-gold rounded-2xl p-6 shadow-sm relative">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="px-2.5 py-1 bg-parchment-200 text-academy-navy text-xs font-bold rounded-lg">彼後一21</span>
+                            <i class="fa-solid fa-feather-pointed text-academy-gold"></i>
+                        </div>
+                        <h4 class="text-2xl font-serif-title font-bold text-academy-navy mb-1">感動 (Moved)</h4>
+                        <p class="text-sm text-academy-gold font-bold mb-3">原文：被提送出來</p>
+                        <div id="word-3" class="text-sm text-gray-700 leading-relaxed space-y-2 border-t border-parchment-200 pt-3">
+                            <p>「人被聖靈感動，說出神的話來」中的「感動」，原文有<strong>「被提送出來」</strong>（如船隻被風吹動前行）的意思。</p>
+                            <p class="text-xs bg-parchment-100 p-2.5 rounded-lg text-academy-navy">
+                                <i class="fa-solid fa-lightbulb text-academy-gold mr-1"></i> 意涵：先知與使徒並非出於己意寫作，而是由聖靈引導推動完成。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 珍珠項鍊的比喻與聖經的驚人一致性 -->
+            <div class="bg-white border border-parchment-300 rounded-2xl p-6 sm:p-8 shadow-sm">
+                <h3 class="text-xl font-serif-title font-bold text-academy-navy flex items-center gap-2 mb-4">
+                    <i class="fa-solid fa-gem text-academy-gold"></i> （三）聖經的影響力與超然一致性
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="space-y-4 text-sm sm:text-base text-gray-700 leading-relaxed">
+                        <p>
+                            神的啟示由歷代諸先知輾轉傳述，看似「這裡一點，那裡一點」（賽廿八13），但都<span class="key-point">無一缺少，無一沒有伴偶</span>，神的靈將他們聚集（賽卅四16），如同一顆顆貴重的珍珠，最後由一條絲線串成璀璨耀眼的項鍊。
+                        </p>
+                        <p>
+                            聖經已被翻譯成至少 <strong>2,530 種</strong>不同語文的版本。它之所以歷久彌新、從無矛盾，是因為背後<span class="key-point">真正的作者就是神本身</span>！
+                        </p>
+                    </div>
+
+                    <!-- 數據亮點盒 -->
+                    <div class="bg-parchment-100 rounded-2xl p-5 border border-parchment-300 grid grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-xl text-center shadow-sm">
+                            <div class="text-2xl sm:text-3xl font-serif-title font-black text-academy-navy">~40 位</div>
+                            <div class="text-xs font-bold text-academy-gold mt-1">不同背景作者</div>
+                            <p class="text-xs text-gray-500 mt-1">君王、先知、農夫、漁夫、醫生、稅吏等</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl text-center shadow-sm">
+                            <div class="text-2xl sm:text-3xl font-serif-title font-black text-academy-navy">1,600+ 年</div>
+                            <div class="text-xs font-bold text-academy-gold mt-1">成書時間橫跨</div>
+                            <p class="text-xs text-gray-500 mt-1">跨越不同時代、地域與文化背景</p>
+                        </div>
+                        <div class="col-span-2 bg-academy-navy text-white p-4 rounded-xl text-center shadow-sm">
+                            <div class="text-xs text-academy-goldlight uppercase tracking-wider font-bold">貫穿全書的唯一核心主題</div>
+                            <div class="text-lg sm:text-xl font-serif-title font-bold mt-1">「神的救贖」與「耶穌基督」</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 底部導覽按鈕 -->
+            <div class="flex justify-end">
+                <button onclick="switchModule(2)" class="px-6 py-3 rounded-xl bg-academy-navy hover:bg-academy-light text-white font-bold text-sm flex items-center gap-2 shadow-md transition">
+                    <span>繼續學習：模組二（正典與歷史時間軸）</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- =====================================================================
+             模組二：正典的形成與歷史時間軸（互動篩選與版本詳情）
+             ===================================================================== -->
+        <section id="module-2" class="module-section hidden space-y-8">
+            
+            <!-- 正典定義與偽經辨析 -->
+            <div class="bg-white border border-parchment-300 rounded-2xl p-6 sm:p-8 shadow-sm">
+                <h2 class="text-xl sm:text-2xl font-serif-title font-bold text-academy-navy flex items-center gap-2 mb-4">
+                    <i class="fa-solid fa-ruler-horizontal text-academy-gold"></i> （四）什麼是「聖經的正典 (Canon)」？
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-parchment-100 rounded-xl p-5 border-l-4 border-academy-navy">
+                        <h3 class="font-bold text-academy-navy text-lg mb-2">1. 「正典」(Canon) 的原意與標準</h3>
+                        <p class="text-sm text-gray-700 leading-relaxed mb-3">
+                            「正典」原意是<span class="key-point">「量竿」</span>，如同一把標準刻度尺。初期教會將此字應用到信仰的準則，成為新舊約經卷目錄的專用名詞。
+                        </p>
+                        <ul class="text-xs sm:text-sm text-gray-700 space-y-1.5 list-disc list-inside">
+                            <li><strong>舊約印證：</strong>主耶穌親口證實舊約多處是指著祂說的（路廿四27；約五39），肯定了舊約的權威。</li>
+                            <li><strong>新約檢驗標準：</strong>① 來自聖靈感動啟示；② 承接舊約神的啟示預言；③ 符合眾教會對基督純正教訓的認識。</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-amber-50/70 rounded-xl p-5 border-l-4 border-academy-gold">
+                        <h3 class="font-bold text-academy-navy text-lg mb-2">2. 辨明「旁經 / 偽經」(Apocrypha)</h3>
+                        <p class="text-sm text-gray-700 leading-relaxed mb-3">
+                            主前一至三世紀（兩約之間，先知直接啟示已停止後）出現了十四卷作品；新約時期也有約五十冊不被認同的福音書、行傳。這些作品多為後人杜撰或假託神靈而寫，<strong>不被基督教會承認</strong>，稱為<span class="key-point">「旁經」或「偽經」</span>。
+                        </p>
+                        <div class="text-xs bg-white p-3 rounded-lg border border-amber-200 text-gray-700">
+                            <strong><i class="fa-solid fa-circle-info text-academy-gold mr-1"></i> 教義比較重點：</strong>
+                            天主教於主後 <strong>1546年「天特大會」</strong> 宣佈接受這十四卷偽經為神言的一部分，並創用<strong>「第二正典」</strong>一詞，故今日天主教聖經仍包含這些書卷。
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 互動式歷史演進篩選器 -->
+            <div class="bg-white border border-parchment-300 rounded-2xl p-6 sm:p-8 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-serif-title font-bold text-academy-navy flex items-center gap-2">
+                            <i class="fa-solid fa-timeline text-academy-gold"></i> 聖經正典形成與譯本演進時間軸
+                        </h2>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-1">點擊下方分類標籤，篩選檢視各階段的歷史關鍵事件</p>
+                    </div>
+                    
+                    <!-- 分類篩選按鈕 -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="filterTimeline('all')" class="tl-filter-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-academy-navy text-white transition" data-filter="all">全部歷程</button>
+                        <button onclick="filterTimeline('ot')" class="tl-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-parchment-200 text-academy-navy hover:bg-parchment-300 transition" data-filter="ot">舊約集成</button>
+                        <button onclick="filterTimeline('nt')" class="tl-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-parchment-200 text-academy-navy hover:bg-parchment-300 transition" data-filter="nt">新約定案</button>
+                        <button onclick="filterTimeline('cn')" class="tl-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-parchment-200 text-academy-navy hover:bg-parchment-300 transition" data-filter="cn">中文聖經</button>
+                    </div>
+                </div>
+
+                <!-- 時間軸內容列表 -->
+                <div class="relative border-l-2 border-academy-gold ml-3 sm:ml-6 space-y-6 py-2">
+                    
+                    <!-- 事件 1：舊約摩西五經與以斯拉 -->
+                    <div class="timeline-item pl-6 relative" data-category="ot">
+                        <span class="absolute -left-2.5 top-1 w-5 h-5 rounded-full bg-academy-navy border-4 border-parchment-50"></span>
+                        <div class="bg-parchment-50 border border-parchment-300 rounded-xl p-4">
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">舊約集成 • 摩西至被擄歸回</span>
+                            <h4 class="font-serif-title font-bold text-lg text-academy-navy mt-1">摩西五經（妥拉 Torah）與文士以斯拉集成</h4>
+                            <p class="text-sm text-gray-700 mt-1 leading-relaxed">
+                                舊約起始於摩西五經，原名<strong>「妥拉」(Torah)</strong>，即「律法」之意。約書亞之後的眾先知陸續寫下神的訓誨；在選民亡國被擄歸回後，普遍認為由<strong>文士以斯拉</strong>將散落的書卷集成冊，向以色列民宣讀教導（拉七6）。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 事件 2：塔納赫與馬索拉文本 -->
+                    <div class="timeline-item pl-6 relative" data-category="ot">
+                        <span class="absolute -left-2.5 top-1 w-5 h-5 rounded-full bg-academy-navy border-4 border-parchment-50"></span>
+                        <div class="bg-parchment-50 border border-parchment-300 rounded-xl p-4">
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">舊約集成 • 猶太正典</span>
+                            <h4 class="font-serif-title font-bold text-lg text-academy-navy mt-1">塔納赫 (TaNaKh) 24卷 與 馬索拉版本 (Masoretic)</h4>
+                            <p class="text-sm text-gray-700 mt-1 leading-relaxed">
+                                猶太人的舊約稱為<strong>「塔納赫」(TaNaKh)</strong>：<strong>T</strong> 代表妥拉（律法）、<strong>N</strong> 代表先知、<strong>K</strong> 代表聖卷。當時因部分先知書合為一卷共計 <strong>24 卷</strong>，今日各自獨立成卷即為 <strong>39 卷</strong>（內容完全相同）。後來猶太拉比<strong>馬索拉</strong>仔細校對眾多古抄本，修訂出最權威的<strong>「馬索拉版本」</strong>。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 事件 3：新約初期教會與異端挑戰 -->
+                    <div class="timeline-item pl-6 relative" data-category="nt">
+                        <span class="absolute -left-2.5 top-1 w-5 h-5 rounded-full bg-academy-gold border-4 border-parchment-50"></span>
+                        <div class="bg-parchment-50 border border-parchment-300 rounded-xl p-4">
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">新約形成 • 主後一至三世紀</span>
+                            <h4 class="font-serif-title font-bold text-lg text-academy-navy mt-1">福音廣傳與抵擋異端（諾斯底派、孟他努派）</h4>
+                            <p class="text-sm text-gray-700 mt-1 leading-relaxed">
+                                初期教會原本只有舊約與使徒口傳教訓。隨著福音沿地中海傳開，教會面臨世俗思潮及異端<strong>「諾斯底派」(Gnostics)</strong>、<strong>「孟他努派」(Montanist)</strong>的衝擊。教會領袖警覺必須確立使徒書信與福音書的權威。約主後200年，多數教會已公認新約21卷（啟示錄於250年獲東方教會公認，希伯來書於382年羅馬會議認定）。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 事件 4：新約27卷正式定案 -->
+                    <div class="timeline-item pl-6 relative" data-category="nt">
+                        <span class="absolute -left-2.5 top-1 w-5 h-5 rounded-full bg-academy-gold border-4 border-parchment-50"></span>
+                        <div class="bg-parchment-50 border border-parchment-300 rounded-xl p-4">
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">新約定案 • 主後 367 - 397 年</span>
+                            <h4 class="font-serif-title font-bold text-lg text-academy-navy mt-1">亞他那修確定27卷 ➔ 主後397年第三次迦太基會議定案</h4>
+                            <p class="text-sm text-gray-700 mt-1 leading-relaxed">
+                                <strong>亞他那修 (Athanasius, 296-373 A.D.)</strong> 成為歷史上確定新約 <strong>27 卷</strong>為正典的第一人。後來在<strong>耶柔米 (Jerome)</strong> 與<strong>奧古斯丁 (Augustine)</strong> 等教父支持下，於<strong>主後 397 年「第三次迦太基會議」</strong>正式定案，新舊約共66卷正典就此確立！
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 事件 5：中文聖經的由來 -->
+                    <div class="timeline-item pl-6 relative" data-category="cn">
+                        <span class="absolute -left-2.5 top-1 w-5 h-5 rounded-full bg-emerald-600 border-4 border-parchment-50"></span>
+                        <div class="bg-parchment-50 border border-parchment-300 rounded-xl p-4">
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">中文聖經演進 • 主後 635 年至今</span>
+                            <h4 class="font-serif-title font-bold text-lg text-academy-navy mt-1">從唐代景教到現代《和合本》的百年傳承</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3 text-xs sm:text-sm">
+                                <div class="bg-white p-3 rounded-lg border border-parchment-200">
+                                    <strong class="text-academy-navy block">主後 635 年（唐貞觀九年）</strong>
+                                    <span class="text-gray-600">波斯景教宣教士<strong>阿羅本</strong>入長安，獲唐太宗禮遇並翻譯部分經典（845年後被禁）。</span>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-parchment-200">
+                                    <strong class="text-academy-navy block">主後 1823 年（馬禮遜譯本）</strong>
+                                    <span class="text-gray-600">第一位來華基督教宣教士、英國倫敦會的<strong>馬禮遜</strong>完成首部中文全譯本。</span>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-parchment-200">
+                                    <strong class="text-academy-navy block">1919 年《國語和合本》</strong>
+                                    <span class="text-gray-600">歷時29年完成，文白適中。後於 <strong>1988年</strong>出新標點本，<strong>2010年</strong>出版修訂本。</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 四大經典古抄本與重要譯本互動卡片 -->
+            <div>
+                <h3 class="text-xl font-serif-title font-bold text-academy-navy flex items-center gap-2 mb-4">
+                    <i class="fa-solid fa-landmark text-academy-gold"></i> 歷史上四大關鍵古抄本與譯本（點擊展開詳情）
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    
+                    <!-- 1. 七十士譯本 -->
+                    <div onclick="showManuscriptModal('lxx')" class="academic-card cursor-pointer bg-white border border-parchment-300 hover:border-academy-navy rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-bold text-academy-gold mb-2">
+                                <span>主前 1-3 世紀</span>
+                                <span class="px-2 py-0.5 bg-parchment-100 rounded text-academy-navy">希臘文</span>
+                            </div>
+                            <h4 class="font-serif-title font-bold text-lg text-academy-navy">七十士譯本 (LXX)</h4>
+                            <p class="text-xs text-gray-500 mt-1">Septuagint • 舊約最早希臘文譯本</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-parchment-200 text-xs font-bold text-academy-navy flex items-center justify-between">
+                            <span>點擊閱讀歷史影響</span>
+                            <i class="fa-solid fa-chevron-right text-academy-gold"></i>
+                        </div>
+                    </div>
+
+                    <!-- 2. 武加大譯本 -->
+                    <div onclick="showManuscriptModal('vulgate')" class="academic-card cursor-pointer bg-white border border-parchment-300 hover:border-academy-navy rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-bold text-academy-gold mb-2">
+                                <span>主後 410 年</span>
+                                <span class="px-2 py-0.5 bg-parchment-100 rounded text-academy-navy">拉丁文</span>
+                            </div>
+                            <h4 class="font-serif-title font-bold text-lg text-academy-navy">武加大譯本 (Vulgate)</h4>
+                            <p class="text-xs text-gray-500 mt-1">耶柔米翻譯 • 首部同語文新舊約合訂</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-parchment-200 text-xs font-bold text-academy-navy flex items-center justify-between">
+                            <span>點擊閱讀歷史影響</span>
+                            <i class="fa-solid fa-chevron-right text-academy-gold"></i>
+                        </div>
+                    </div>
+
+                    <!-- 3. 英王欽定譯本 -->
+                    <div onclick="showManuscriptModal('kjv')" class="academic-card cursor-pointer bg-white border border-parchment-300 hover:border-academy-navy rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-bold text-academy-gold mb-2">
+                                <span>主後 1611 年</span>
+                                <span class="px-2 py-0.5 bg-parchment-100 rounded text-academy-navy">英文</span>
+                            </div>
+                            <h4 class="font-serif-title font-bold text-lg text-academy-navy">英王欽定本 (KJV)</h4>
+                            <p class="text-xs text-gray-500 mt-1">King James Version • 英語世界經典</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-parchment-200 text-xs font-bold text-academy-navy flex items-center justify-between">
+                            <span>點擊閱讀歷史影響</span>
+                            <i class="fa-solid fa-chevron-right text-academy-gold"></i>
+                        </div>
+                    </div>
+
+                    <!-- 4. 死海古卷 -->
+                    <div onclick="showManuscriptModal('dss')" class="academic-card cursor-pointer bg-white border border-parchment-300 hover:border-academy-navy rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-bold text-academy-gold mb-2">
+                                <span>主後 1947 年發現</span>
+                                <span class="px-2 py-0.5 bg-parchment-100 rounded text-academy-navy">最古抄本</span>
+                            </div>
+                            <h4 class="font-serif-title font-bold text-lg text-academy-navy">死海古卷</h4>
+                            <p class="text-xs text-gray-500 mt-1">Dead Sea Scrolls • 牧羊童意外發現</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-parchment-200 text-xs font-bold text-academy-navy flex items-center justify-between">
+                            <span>點擊閱讀歷史影響</span>
+                            <i class="fa-solid fa-chevron-right text-academy-gold"></i>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 導覽按鈕 -->
+            <div class="flex justify-between">
+                <button onclick="switchModule(1)" class="px-5 py-2.5 rounded-xl bg-white border border-parchment-300 hover:bg-parchment-100 text-academy-navy font-bold text-sm flex items-center gap-2 transition">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>上一模組</span>
+                </button>
+                <button onclick="switchModule(3)" class="px-6 py-3 rounded-xl bg-academy-navy hover:bg-academy-light text-white font-bold text-sm flex items-center gap-2 shadow-md transition">
+                    <span>繼續學習：模組三（結構數據與冷知識）</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- =====================================================================
+             模組三：聖經結構數據與冷知識儀表板
+             ===================================================================== -->
+        <section id="module-3" class="module-section hidden space-y-8">
+            
+            <!-- 66卷比例視覺化儀表板 -->
+            <div class="bg-white border border-parchment-300 rounded-2xl p-6 sm:p-8 shadow-sm">
+                <h2 class="text-xl sm:text-2xl font-serif-title font-bold text-academy-navy flex items-center gap-2 mb-2">
+                    <i class="fa-solid fa-chart-pie text-academy-gold"></i> 聖經結構與書寫語言總覽
+                </h2>
+                <p class="text-sm text-gray-600 mb-6">新舊約聖經共有 <strong>66 卷</strong>，最初寫在皮革、蒲草紙 (Papyrus) 或泥板上，置於約櫃旁（申卅一24-26）。</p>
+
+                <!-- 視覺比例條 -->
+                <div class="mb-6">
+                    <div class="flex justify-between text-xs sm:text-sm font-bold mb-2">
+                        <span class="text-academy-navy"><i class="fa-solid fa-scroll mr-1"></i> 舊約聖經：39 卷（佔 59.1%）• 原文：希伯來文</span>
+                        <span class="text-amber-700"><i class="fa-solid fa-cross mr-1"></i> 新約聖經：27 卷（佔 40.9%）• 原文：希臘文</span>
+                    </div>
+                    <div class="w-full h-8 bg-parchment-200 rounded-full overflow-hidden flex shadow-inner p-1">
+                        <div class="bg-academy-navy h-full rounded-l-full flex items-center justify-center text-white text-xs font-bold transition-all duration-700" style="width: 59.1%">
+                            舊約 39 卷
+                        </div>
+                        <div class="bg-academy-gold h-full rounded-r-full flex items-center justify-center text-academy-dark text-xs font-bold transition-all duration-700" style="width: 40.9%">
+                            新約 27 卷
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 國語和合本三大統計數字 -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+                    <div class="bg-parchment-100 border border-parchment-300 rounded-2xl p-5 text-center">
+                        <div class="text-xs font-bold text-gray-500 uppercase tracking-wider">中文和合本總章數</div>
+                        <div class="text-3xl sm:text-4xl font-serif-title font-black text-academy-navy my-2">1,189 <span class="text-base font-normal">章</span></div>
+                        <p class="text-xs text-gray-600">原無章節，方便查考而劃分</p>
+                    </div>
+                    <div class="bg-parchment-100 border border-parchment-300 rounded-2xl p-5 text-center">
+                        <div class="text-xs font-bold text-gray-500 uppercase tracking-wider">中文和合本總節數</div>
+                        <div class="text-3xl sm:text-4xl font-serif-title font-black text-academy-navy my-2">31,173 <span class="text-base font-normal">節</span></div>
+                        <p class="text-xs text-gray-600">節節相扣，真理一脈相承</p>
+                    </div>
+                    <div class="bg-parchment-100 border border-parchment-300 rounded-2xl p-5 text-center">
+                        <div class="text-xs font-bold text-gray-500 uppercase tracking-wider">中文和合本總字數</div>
+                        <div class="text-3xl sm:text-4xl font-serif-title font-black text-academy-navy my-2">969,200 <span class="text-base font-normal">字</span></div>
+                        <p class="text-xs text-gray-600">字字珠璣，滿有生命能力</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 分章分節歷史與聖經之最（冷知識卡片） -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- 左側：分章與分節的歷史 -->
+                <div class="bg-white border border-parchment-300 rounded-2xl p-6 shadow-sm">
+                    <h3 class="text-lg font-serif-title font-bold text-academy-navy flex items-center gap-2 mb-4">
+                        <i class="fa-solid fa-scissors text-academy-gold"></i> 聖經是誰幫忙「分章」與「分節」的？
+                    </h3>
+                    <p class="text-sm text-gray-600 mb-4">聖經原文手稿中原本是沒有章節之分的，為了方便信徒查考與誦讀，後世學者陸續加上了章節標記：</p>
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3 bg-parchment-50 p-3.5 rounded-xl border border-parchment-200">
+                            <span class="px-2.5 py-1 rounded-lg bg-academy-navy text-white text-xs font-bold shrink-0">分章</span>
+                            <div class="text-sm text-gray-700">
+                                先後於 <strong>主後 1236 年</strong>由<strong>卡羅氏 (Cardinal Caro)</strong>，以及 <strong>1551 年</strong>由<strong>羅伯司提反 (Robert Stephens)</strong> 劃分完成。
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 bg-parchment-50 p-3.5 rounded-xl border border-parchment-200">
+                            <span class="px-2.5 py-1 rounded-lg bg-academy-gold text-academy-dark text-xs font-bold shrink-0">分節</span>
+                            <div class="text-sm text-gray-700">
+                                於 <strong>主後 1661 年</strong>由猶太<strong>拉比拿單 (Rabbi Nathan)</strong> 進行分節，成為今日我們翻閱聖經的便利形式。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側：聖經之最（冷知識儀表板） -->
+                <div class="bg-white border border-parchment-300 rounded-2xl p-6 shadow-sm">
+                    <h3 class="text-lg font-serif-title font-bold text-academy-navy flex items-center gap-2 mb-4">
+                        <i class="fa-solid fa-award text-academy-gold"></i> 聖經之最：你不可不知的冷知識
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-blue-50/70 border border-blue-200 p-3.5 rounded-xl">
+                            <span class="text-xs font-bold text-blue-800 block">最長的一章</span>
+                            <strong class="text-lg font-serif-title text-academy-navy">詩篇 119 篇</strong>
+                            <p class="text-xs text-gray-600 mt-1">共有 176 節，全篇都在歌頌神律法的美好！</p>
+                        </div>
+                        <div class="bg-emerald-50/70 border border-emerald-200 p-3.5 rounded-xl">
+                            <span class="text-xs font-bold text-emerald-800 block">最短的一章</span>
+                            <strong class="text-lg font-serif-title text-academy-navy">詩篇 117 篇</strong>
+                            <p class="text-xs text-gray-600 mt-1">僅有 2 節，呼籲萬國萬民都來讚美耶和華。</p>
+                        </div>
+                        <div class="bg-amber-50/70 border border-amber-200 p-3.5 rounded-xl">
+                            <span class="text-xs font-bold text-amber-800 block">最早成書</span>
+                            <strong class="text-lg font-serif-title text-academy-navy">約伯記</strong>
+                            <p class="text-xs text-gray-600 mt-1">約主前 1000 年寫成<button onclick="toggleJobNote()" class="underline text-academy-navy font-bold ml-1">[註]</button></p>
+                        </div>
+                        <div class="bg-purple-50/70 border border-purple-200 p-3.5 rounded-xl">
+                            <span class="text-xs font-bold text-purple-800 block">最晚成書</span>
+                            <strong class="text-lg font-serif-title text-academy-navy">啟示錄</strong>
+                            <p class="text-xs text-gray-600 mt-1">成書約在<strong>主後 96 年</strong>（使徒約翰於拔摩海島所寫）。</p>
+                        </div>
+                    </div>
+                    <!-- 參考資料註解展開區 -->
+                    <div id="jobNoteBox" class="hidden mt-3 p-3 bg-parchment-100 border border-parchment-300 rounded-xl text-xs text-gray-700">
+                        <strong><i class="fa-solid fa-book-bookmark text-academy-gold mr-1"></i> 參考資料補充註解：</strong>
+                        《約伯記》的成書時間在學界仍有不同討論，除了主前1000年之說外，另有學者認為約在主前 2000–1800 年（族長時期），也有一說在主前 800–300 年，可作為研讀參考。
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 導覽按鈕 -->
+            <div class="flex justify-between">
+                <button onclick="switchModule(2)" class="px-5 py-2.5 rounded-xl bg-white border border-parchment-300 hover:bg-parchment-100 text-academy-navy font-bold text-sm flex items-center gap-2 transition">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>上一模組</span>
+                </button>
+                <button onclick="switchModule(4)" class="px-6 py-3 rounded-xl bg-academy-navy hover:bg-academy-light text-white font-bold text-sm flex items-center gap-2 shadow-md transition">
+                    <span>進入測驗：模組四（課程迴響互動測驗）</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- =====================================================================
+             模組四：課程迴響互動測驗（填空題與簡答題自評）
+             ===================================================================== -->
+        <section id="module-4" class="module-section hidden space-y-8">
+            
+            <!-- 測驗頂部提示 -->
+            <div class="bg-academy-navy text-white rounded-2xl p-6 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-serif-title font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-pen-to-square text-academy-gold"></i> 課程迴響互動練習
+                    </h2>
+                    <p class="text-xs sm:text-sm text-parchment-200 mt-1">檢驗你對本課重點經文與正典形成歷史的掌握程度！</p>
+                </div>
+                <button onclick="resetAllQuizzes()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold border border-white/20 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-rotate-right"></i> 重新作答
+                </button>
+            </div>
+
+            <!-- 第一部分：經文填空題 -->
+            <div class="bg-white border border-parchment-300 rounded-2xl p-6 sm:p-8 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <h3 class="text-lg sm:text-xl font-serif-title font-bold text-academy-navy">
+                        （一）重要經文填空題
+                    </h3>
+                    <span class="text-xs bg-academy-goldbg text-academy-navy px-3 py-1 rounded-full font-bold border border-academy-gold/40">
+                        提示：可直接輸入文字，或點擊下方詞庫快速填入！
+                    </span>
+                </div>
+
+                <!-- 點擊詞庫區 -->
+                <div class="bg-parchment-100 p-4 rounded-xl border border-parchment-300 mb-6">
+                    <div class="text-xs font-bold text-gray-500 mb-2 flex items-center gap-1.5">
+                        <i class="fa-solid fa-hand-pointer text-academy-gold"></i> 詞庫提示區（先點選空格，再點擊詞彙即可填入）：
+                    </div>
+                    <div id="wordBank" class="flex flex-wrap gap-2">
+                        <!-- 由 JS 動態打亂生成詞庫按鈕 -->
+                    </div>
+                </div>
+
+                <!-- 三道填空題目 -->
+                <div class="space-y-6 text-base sm:text-lg leading-loose text-gray-800">
+                    
+                    <!-- 填空第 1 題 -->
+                    <div class="p-4 rounded-xl bg-parchment-50 border border-parchment-200">
+                        <span class="font-bold text-academy-navy mr-1">1.</span>
+                        你們查考
+                        <input type="text" data-answer="聖經" class="blank-input w-24 px-2 py-0.5 rounded mx-1" placeholder="______">
+                        ，因你們以為內中有
+                        <input type="text" data-answer="永生" class="blank-input w-24 px-2 py-0.5 rounded mx-1" placeholder="______">
+                        ；給我
+                        <input type="text" data-answer="作見證" class="blank-input w-28 px-2 py-0.5 rounded mx-1" placeholder="________">
+                        的就是這經。<span class="text-sm font-bold text-academy-gold ml-1">（約五39）</span>
+                    </div>
+
+                    <!-- 填空第 2 題 -->
+                    <div class="p-4 rounded-xl bg-parchment-50 border border-parchment-200">
+                        <span class="font-bold text-academy-navy mr-1">2.</span>
+                        你們要查考宣讀
+                        <input type="text" data-answer="耶和華的書" class="blank-input w-36 px-2 py-0.5 rounded mx-1" placeholder="__________">
+                        。這都
+                        <input type="text" data-answer="無一缺少" class="blank-input w-32 px-2 py-0.5 rounded mx-1" placeholder="________">
+                        ，無一沒有伴偶；因為我的口已經吩咐，他的靈將他們
+                        <input type="text" data-answer="聚集" class="blank-input w-24 px-2 py-0.5 rounded mx-1" placeholder="______">
+                        。<span class="text-sm font-bold text-academy-gold ml-1">（賽卅四16）</span>
+                    </div>
+
+                    <!-- 填空第 3 題 -->
+                    <div class="p-4 rounded-xl bg-parchment-50 border border-parchment-200">
+                        <span class="font-bold text-academy-navy mr-1">3.</span>
+                        我還有好些事要告訴你們，但你們現在擔當不了（或作：不能
+                        <input type="text" data-answer="領會" class="blank-input w-24 px-2 py-0.5 rounded mx-1" placeholder="______">
+                        ）。只等真理的
+                        <input type="text" data-answer="聖靈" class="blank-input w-24 px-2 py-0.5 rounded mx-1" placeholder="______">
+                        來了，他要引導你們明白（原文作進入）一切的
+                        <input type="text" data-answer="真理" class="blank-input w-24 px-2 py-0.5 rounded mx-1" placeholder="______">
+                        ；因為他不是憑自己說的，乃是把他所聽見的都說出來，並要把將來的事告訴你們。<span class="text-sm font-bold text-academy-gold ml-1">（約十六12、13）</span>
+                    </div>
+
+                </div>
+
+                <!-- 檢查答案按鈕與結果訊息框 -->
+                <div class="mt-6 flex flex-wrap items-center gap-4">
+                    <button onclick="checkFillBlanks()" class="px-6 py-3 rounded-xl bg-academy-navy hover:bg-academy-light text-white font-bold text-sm shadow-md transition flex items-center gap-2">
+                        <i class="fa-solid fa-check-double"></i> 檢查填空答案
+                    </button>
+                    <button onclick="fillCorrectAnswers()" class="px-4 py-3 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-academy-navy font-bold text-sm transition">
+                        顯示標準經文
+                    </button>
+                    <div id="quizFeedback" class="hidden px-4 py-2.5 rounded-xl text-sm font-bold"></div>
+                </div>
+            </div>
+
+            <!-- 第二部分：簡答題思辨與自我檢核 -->
+            <div class="bg-white border border-parchment-300 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-serif-title font-bold text-academy-navy">
+                        （二）教義思辨簡答題
+                    </h3>
+                    <p class="text-xs sm:text-sm text-gray-500 mt-1">試著先在輸入框寫下你的理解，再點擊「顯示參考解答」比對課本重點。</p>
+                </div>
+
+                <!-- 簡答題 1 -->
+                <div class="border border-parchment-300 rounded-xl p-5 bg-parchment-50">
+                    <h4 class="font-bold text-academy-navy text-base sm:text-lg mb-2">1. 如何知道聖經是天上真神所默示寫成的？</h4>
+                    <textarea rows="3" class="w-full p-3 rounded-xl border border-parchment-300 focus:outline-none focus:border-academy-navy text-sm bg-white" placeholder="在此輸入你的想法（提示：可從作者人數、年代橫跨、主題一致性思考）..."></textarea>
+                    <div class="mt-3">
+                        <button onclick="toggleModelAnswer('ans-1')" class="px-4 py-2 rounded-lg bg-academy-goldbg hover:bg-academy-gold/30 text-academy-navy border border-academy-gold font-bold text-xs sm:text-sm transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-key text-academy-gold"></i> 顯示 / 隱藏參考解答
+                        </button>
+                        <div id="ans-1" class="hidden mt-3 p-4 rounded-xl bg-white border-l-4 border-academy-navy text-sm text-gray-700 leading-relaxed shadow-sm">
+                            <strong class="text-academy-navy block mb-1">【參考解答】</strong>
+                            聖經影響力如此之大，因為它是天上真神所默示寫成的（提後三16）。雖有不同的作者多達<strong>近四十人</strong>，包括君王、先知、農夫、領袖、使徒等，每個人的出生年代、文化背景、生活環境都不相同，成書時間橫跨<strong>一千六百多年</strong>，卻能聚焦在同一個主題上，就是<strong>「神的救贖」</strong>。雖經歷的年代久遠，但內容前後連貫，從未因時地更替或文化差異而須作修改，可見背後真正的作者就是神本身。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 簡答題 2 -->
+                <div class="border border-parchment-300 rounded-xl p-5 bg-parchment-50">
+                    <h4 class="font-bold text-academy-navy text-base sm:text-lg mb-2">2. 新約正典形成的背景與原因為何？</h4>
+                    <textarea rows="3" class="w-full p-3 rounded-xl border border-parchment-300 focus:outline-none focus:border-academy-navy text-sm bg-white" placeholder="在此輸入你的想法（提示：當時教會面臨哪些外部衝擊與異端？）..."></textarea>
+                    <div class="mt-3">
+                        <button onclick="toggleModelAnswer('ans-2')" class="px-4 py-2 rounded-lg bg-academy-goldbg hover:bg-academy-gold/30 text-academy-navy border border-academy-gold font-bold text-xs sm:text-sm transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-key text-academy-gold"></i> 顯示 / 隱藏參考解答
+                        </button>
+                        <div id="ans-2" class="hidden mt-3 p-4 rounded-xl bg-white border-l-4 border-academy-navy text-sm text-gray-700 leading-relaxed shadow-sm">
+                            <strong class="text-academy-navy block mb-1">【參考解答】</strong>
+                            當時教會面臨眾多世俗思潮的衝擊拉扯，信仰逐漸不及第一代純正，加上異端<strong>諾斯底派（Gnostics）</strong>、<strong>孟他努派（Montanist）</strong>等逆流，已深深影響到教會純正真理的傳揚。所以當時眾教會漸有共識，即口傳福音與使徒書信必需與舊約聖經有一樣的權威，都是來自聖靈的感動啟示，並能承接舊約神的啟示預言，又符合眾教會對基督教訓的認識，才能列在聖經中用來教導信徒，因而在百年以上的應用之後，終而形成於眾教會的大會中（主後397年第三次迦太基會議正式定案）。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 簡答題 3 -->
+                <div class="border border-parchment-300 rounded-xl p-5 bg-parchment-50">
+                    <h4 class="font-bold text-academy-navy text-base sm:text-lg mb-2">3. 不同聖經譯本之間若有差異，應如何辨明？</h4>
+                    <textarea rows="3" class="w-full p-3 rounded-xl border border-parchment-300 focus:outline-none focus:border-academy-navy text-sm bg-white" placeholder="在此輸入你的想法（提示：除了客觀工具對照外，最重要的是什麼？）..."></textarea>
+                    <div class="mt-3">
+                        <button onclick="toggleModelAnswer('ans-3')" class="px-4 py-2 rounded-lg bg-academy-goldbg hover:bg-academy-gold/30 text-academy-navy border border-academy-gold font-bold text-xs sm:text-sm transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-key text-academy-gold"></i> 顯示 / 隱藏參考解答
+                        </button>
+                        <div id="ans-3" class="hidden mt-3 p-4 rounded-xl bg-white border-l-4 border-academy-navy text-sm text-gray-700 leading-relaxed shadow-sm">
+                            <strong class="text-academy-navy block mb-1">【參考解答】</strong>
+                            研讀聖經時，若能<strong>參照不同譯本或查閱原文</strong>，將會更加清楚明晰。但更重要的，是要<strong>祈求聖靈指導明白</strong>，才能按正意分解真理的道（約十六12、13；提後二15），這是研讀聖經者最需要持定的觀念。
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 底部導覽按鈕 -->
+            <div class="flex justify-between">
+                <button onclick="switchModule(3)" class="px-5 py-2.5 rounded-xl bg-white border border-parchment-300 hover:bg-parchment-100 text-academy-navy font-bold text-sm flex items-center gap-2 transition">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>上一模組</span>
+                </button>
+                <button onclick="switchModule(1)" class="px-6 py-3 rounded-xl bg-academy-gold hover:bg-academy-goldlight text-academy-dark font-bold text-sm flex items-center gap-2 shadow-md transition">
+                    <i class="fa-solid fa-house"></i>
+                    <span>回到第一模組複習</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 古抄本與譯本詳情 Modal 彈窗 -->
+    <div id="manuscriptModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4" onclick="closeManuscriptModal(event)">
+        <div class="bg-parchment-50 border-2 border-academy-gold rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative" onclick="event.stopPropagation()">
+            <button onclick="closeManuscriptModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-parchment-200 hover:bg-academy-navy hover:text-white flex items-center justify-center text-academy-navy transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modalBadge" class="inline-block px-3 py-1 rounded-full bg-academy-navy text-academy-goldlight text-xs font-bold mb-2"></div>
+            <h3 id="modalTitle" class="text-2xl font-serif-title font-bold text-academy-navy mb-1"></h3>
+            <p id="modalSubtitle" class="text-sm text-academy-gold font-bold mb-4"></p>
+            <div id="modalBody" class="text-sm sm:text-base text-gray-700 leading-relaxed space-y-3 border-t border-parchment-300 pt-4"></div>
+            <div class="mt-6 text-right">
+                <button onclick="closeManuscriptModal()" class="px-5 py-2 rounded-xl bg-academy-navy text-white text-sm font-bold hover:bg-academy-light transition">
+                    關閉視窗
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頁尾 -->
+    <footer class="bg-academy-dark text-parchment-300 py-6 mt-12 border-t border-academy-gold/30 text-center text-xs sm:text-sm">
+        <div class="max-w-6xl mx-auto px-4">
+            <p class="font-serif-title text-parchment-100 font-bold mb-1">「你們查考聖經，因你們以為內中有永生；給我作見證的就是這經。」（約五39）</p>
+            <p class="text-parchment-300/70">高中 1-2 教義比較 • 第一課《聖經正典的形成》互動教學網頁</p>
+        </div>
+    </footer>
+
+    <!-- 互動邏輯腳本 -->
+    <script>
+        // 1. 模組切換功能
+        let currentModule = 1;
+        function switchModule(moduleNum) {
+            currentModule = moduleNum;
+            // 隱藏所有模組
+            document.querySelectorAll('.module-section').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+            // 顯示目標模組
+            document.getElementById(`module-${moduleNum}`).classList.remove('hidden');
+
+            // 更新導覽列樣式
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('bg-white', 'text-academy-navy', 'border', 'border-parchment-300');
+                const badge = btn.querySelector('span:first-child');
+                badge.classList.remove('bg-academy-gold', 'text-academy-dark');
+                badge.classList.add('bg-academy-navy', 'text-white');
+            });
+
+            const activeBtn = document.getElementById(`nav-btn-${moduleNum}`);
+            activeBtn.classList.add('tab-active');
+            activeBtn.classList.remove('bg-white', 'text-academy-navy', 'border', 'border-parchment-300');
+            const activeBadge = activeBtn.querySelector('span:first-child');
+            activeBadge.classList.remove('bg-academy-navy', 'text-white');
+            activeBadge.classList.add('bg-academy-gold', 'text-academy-dark');
+
+            // 更新進度文字
+            document.getElementById('progressText').textContent = `${moduleNum} / 4`;
+
+            // 滾動至頂部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 2. 重點螢光筆標記模式切換
+        let isHighlightOn = false;
+        function toggleHighlightMode() {
+            isHighlightOn = !isHighlightOn;
+            const body = document.body;
+            const btnText = document.getElementById('highlightBtnText');
+            if (isHighlightOn) {
+                body.classList.add('highlight-mode');
+                btnText.textContent = '關閉重點標記';
+            } else {
+                body.classList.remove('highlight-mode');
+                btnText.textContent = '顯示重點標記';
+            }
+        }
+
+        // 3. 原文字義卡片點擊微互動提示
+        function toggleWordCard(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('bg-academy-goldbg/40');
+            el.classList.toggle('rounded-xl');
+            el.classList.toggle('p-3');
+        }
+
+        // 4. 時間軸篩選器功能
+        function filterTimeline(category) {
+            // 更新按鈕樣式
+            document.querySelectorAll('.tl-filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.remove('bg-parchment-200', 'text-academy-navy');
+                    btn.classList.add('bg-academy-navy', 'text-white');
+                } else {
+                    btn.classList.remove('bg-academy-navy', 'text-white');
+                    btn.classList.add('bg-parchment-200', 'text-academy-navy');
+                }
+            });
+
+            // 篩選項目
+            document.querySelectorAll('.timeline-item').forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        // 5. 古抄本與譯本詳情 Modal 資料與控制
+        const manuscriptData = {
+            lxx: {
+                badge: '主前 1-3 世紀 • 埃及亞歷山大城',
+                title: '七十士譯本 (Septuagint / LXX)',
+                subtitle: '舊約聖經最早的希臘文譯本',
+                body: `
+                    <p>約在主前一至三世紀譯成，由 <strong>72 位翻譯者</strong>在埃及的亞歷山大城 (Alexandria) 合譯而得名，簡稱 <strong>LXX</strong>。</p>
+                    <p>此譯本廣為散居外地的猶太人所採用（五經先於主前285-247年間完成，其餘在主前150年完成）。</p>
+                    <p class="bg-parchment-100 p-3 rounded-xl text-academy-navy text-sm">
+                        <strong>深遠影響：</strong>今日我們熟悉的許多舊約書卷名稱（特別是摩西五經卷名）與排列次序，都是源自「七十士譯本」，而非希伯來原文；它也保存了兩約之間的文獻，成為新約的重要背景資料。
+                    </p>
+                `
+            },
+            vulgate: {
+                badge: '主後 410 年 • 拉丁文經典',
+                title: '武加大譯本 (Vulgate)',
+                subtitle: '第一本新舊約用同一種文字印行的譯本',
+                body: `
+                    <p>主後 410 年，由教父<strong>耶柔米 (Jerome)</strong> 將聖經翻譯成當時羅馬帝國通用的<strong>拉丁文</strong>。</p>
+                    <p>這是歷史上<strong>第一本新舊約用同一種文字印行</strong>的聖經譯本，翻譯嚴謹且流暢，成為後來西方教會與各國翻譯聖經的重要典範。</p>
+                `
+            },
+            kjv: {
+                badge: '主後 1611 年 • 英語世界經典',
+                title: '英王欽定譯本 (King James Version)',
+                subtitle: '三百年來英語世界最普及的聖經藍本',
+                body: `
+                    <p>主後 <strong>1611 年</strong>由英王雅各（King James）所欽定翻譯，忠於原文且文辭極為優雅，成了三百年來英語世界最普及、也是諸多英譯本的藍本。</p>
+                    <p>因早期用詞古典深澀，後來經修訂出版了新譯本（<strong>NKJV</strong>, 1979-1982）。2013年真耶穌教會世界聯合總會亦曾委請漢語聖經公會出版中英對照版本，方便信徒查考真理。</p>
+                `
+            },
+            dss: {
+                badge: '主後 1947 年發現 • 耶路撒冷博物館典藏',
+                title: '死海古卷 (Dead Sea Scrolls)',
+                subtitle: '迄今被認為是聖經最早的古抄本',
+                body: `
+                    <p>於<strong>主後 1947 年</strong>在巴勒斯坦靠近死海西北岸的洞穴中，被一位<strong>牧羊童無意間發現</strong>。</p>
+                    <p>內容包括了<strong>全部的舊約聖經（僅以斯帖記除外）</strong>，以及七十士譯本的片斷，迄今被公認為是聖經最早的抄本，現存放在耶路撒冷的以色列博物館。</p>
+                    <p class="bg-parchment-100 p-3 rounded-xl text-academy-navy text-sm">
+                        <strong>信仰見證：</strong>死海古卷的出土證實了聖經在數千年的抄寫流傳中具有極高的準確性與真實性！
+                    </p>
+                `
+            }
+        };
+
+        function showManuscriptModal(key) {
+            const data = manuscriptData[key];
+            if (!data) return;
+            document.getElementById('modalBadge').textContent = data.badge;
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalSubtitle').textContent = data.subtitle;
+            document.getElementById('modalBody').innerHTML = data.body;
+            document.getElementById('manuscriptModal').classList.remove('hidden');
+        }
+
+        function closeManuscriptModal(event) {
+            document.getElementById('manuscriptModal').classList.add('hidden');
+        }
+
+        // 6. 約伯記註解切換
+        function toggleJobNote() {
+            const box = document.getElementById('jobNoteBox');
+            box.classList.toggle('hidden');
+        }
+
+        // 7. 測驗模組：詞庫與填空互動邏輯
+        const answerWords = ['聖經', '永生', '作見證', '耶和華的書', '無一缺少', '聚集', '領會', '聖靈', '真理'];
+        let activeBlankInput = null;
+
+        function initWordBank() {
+            const bankContainer = document.getElementById('wordBank');
+            bankContainer.innerHTML = '';
+            // 打亂詞彙順序
+            const shuffled = [...answerWords].sort(() => Math.random() - 0.5);
+            shuffled.forEach(word => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = word;
+                btn.className = 'px-3 py-1.5 rounded-lg bg-white hover:bg-academy-navy hover:text-white text-academy-navy font-bold text-xs sm:text-sm border border-parchment-300 shadow-xs transition';
+                btn.onclick = () => {
+                    // 找到目前聚焦或第一個空白的輸入框
+                    const inputs = Array.from(document.querySelectorAll('.blank-input'));
+                    let target = activeBlankInput || inputs.find(inp => inp.value.trim() === '');
+                    if (target) {
+                        target.value = word;
+                        target.classList.remove('blank-correct', 'blank-wrong');
+                        // 自動跳到下一個空白框
+                        const nextEmpty = inputs.find(inp => inp.value.trim() === '');
+                        activeBlankInput = nextEmpty || null;
+                        if (nextEmpty) nextEmpty.focus();
+                    }
+                };
+                bankContainer.appendChild(btn);
+            });
+        }
+
+        // 監聽輸入框聚焦事件
+        document.addEventListener('DOMContentLoaded', () => {
+            initWordBank();
+            document.querySelectorAll('.blank-input').forEach(input => {
+                input.addEventListener('focus', function() {
+                    activeBlankInput = this;
+                });
+                input.addEventListener('input', function() {
+                    this.classList.remove('blank-correct', 'blank-wrong');
+                });
+            });
+        });
+
+        function checkFillBlanks() {
+            const inputs = document.querySelectorAll('.blank-input');
+            let correctCount = 0;
+            inputs.forEach(inp => {
+                const userVal = inp.value.trim();
+                const ansVal = inp.dataset.answer;
+                inp.classList.remove('blank-correct', 'blank-wrong');
+                if (userVal === ansVal) {
+                    inp.classList.add('blank-correct');
+                    correctCount++;
+                } else {
+                    inp.classList.add('blank-wrong');
+                }
+            });
+
+            const feedback = document.getElementById('quizFeedback');
+            feedback.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-amber-100', 'text-amber-800');
+            if (correctCount === inputs.length) {
+                feedback.classList.add('bg-green-100', 'text-green-800');
+                feedback.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> 太棒了！全部 ${inputs.length} 格經文完全正確！`;
+            } else {
+                feedback.classList.add('bg-amber-100', 'text-amber-800');
+                feedback.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-1"></i> 答對了 ${correctCount} / ${inputs.length} 格，紅色框框處可以再想想看喔！`;
+            }
+        }
+
+        function fillCorrectAnswers() {
+            document.querySelectorAll('.blank-input').forEach(inp => {
+                inp.value = inp.dataset.answer;
+                inp.classList.remove('blank-wrong');
+                inp.classList.add('blank-correct');
+            });
+            const feedback = document.getElementById('quizFeedback');
+            feedback.classList.remove('hidden', 'bg-amber-100', 'text-amber-800');
+            feedback.classList.add('bg-green-100', 'text-green-800');
+            feedback.innerHTML = `<i class="fa-solid fa-book-open mr-1"></i> 已為您填入標準經文內容，請大聲誦讀加深印象！`;
+        }
+
+        function toggleModelAnswer(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        function resetAllQuizzes() {
+            document.querySelectorAll('.blank-input').forEach(inp => {
+                inp.value = '';
+                inp.classList.remove('blank-correct', 'blank-wrong');
+            });
+            document.getElementById('quizFeedback').classList.add('hidden');
+            document.querySelectorAll('textarea').forEach(ta => ta.value = '');
+            ['ans-1', 'ans-2', 'ans-3'].forEach(id => document.getElementById(id).classList.add('hidden'));
+            activeBlankInput = null;
+            initWordBank();
+        }
+    </script>
+</body>
+</html>
